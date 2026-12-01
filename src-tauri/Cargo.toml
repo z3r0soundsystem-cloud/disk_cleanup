@@ -1,6 +1,6 @@
 [package]
 name = "disk-cleanup"
-version = "0.1.1"
+version = "0.1.2"
 description = "Find large and duplicate files"
 authors = ["Dexter"]
 edition = "2024"
