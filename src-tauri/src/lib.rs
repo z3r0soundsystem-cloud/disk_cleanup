@@ -1,14 +1,29 @@
-// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
+mod scanner;
+
+use scanner::{ScanOptions, ScanResult};
+use std::path::PathBuf;
+
+/// Scan a folder for its largest files and duplicate files.
+/// Runs on a blocking thread so the window stays responsive.
 #[tauri::command]
-fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
+async fn scan_folder(path: String, top_n: Option<usize>, min_duplicate_size: Option<u64>) -> Result<ScanResult, String> {
+    let defaults = ScanOptions::default();
+    let opts = ScanOptions {
+        top_n: top_n.unwrap_or(defaults.top_n),
+        min_duplicate_size: min_duplicate_size.unwrap_or(defaults.min_duplicate_size),
+    };
+    tauri::async_runtime::spawn_blocking(move || scanner::scan(&PathBuf::from(path), &opts))
+        .await
+        .map_err(|e| e.to_string())?
+        .map_err(|e| e.to_string())
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![greet])
+        .plugin(tauri_plugin_dialog::init())
+        .invoke_handler(tauri::generate_handler![scan_folder])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
