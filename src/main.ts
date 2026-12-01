@@ -4,6 +4,8 @@ import {
   extrasInGroup, fullySelectedGroups, selectedBytes, withoutPaths,
   type DuplicateGroup, type FileEntry, type ScanResult,
 } from "./selection";
+import { formatBytes } from "./format";
+import { initRecommendations } from "./recommend";
 
 interface ScanProgress {
   phase: "walking" | "quick-hash" | "full-hash" | "done";
@@ -25,12 +27,6 @@ const $ = <T extends HTMLElement>(sel: string) => document.querySelector(sel) as
 let result: ScanResult | null = null;
 const selected = new Set<string>();
 
-export function formatBytes(n: number): string {
-  const units = ["B", "KB", "MB", "GB", "TB"];
-  let i = 0;
-  while (n >= 1024 && i < units.length - 1) { n /= 1024; i++; }
-  return `${n.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
-}
 
 const formatDate = (secs: number) => (secs ? new Date(secs * 1000).toLocaleDateString() : "");
 
@@ -208,4 +204,13 @@ window.addEventListener("DOMContentLoaded", () => {
   $("#select-newest").addEventListener("click", () => result && selectExtras(result.duplicates, "newest"));
   $("#clear").addEventListener("click", () => { selected.clear(); render(); });
   $("#trash").addEventListener("click", trashSelected);
+  for (const tab of document.querySelectorAll<HTMLButtonElement>(".tab")) {
+    tab.addEventListener("click", () => {
+      for (const t of document.querySelectorAll<HTMLButtonElement>(".tab")) t.setAttribute("aria-selected", String(t === tab));
+      $("#tab-files").hidden = tab.dataset.tab !== "files";
+      $("#tab-recs").hidden = tab.dataset.tab !== "recs";
+      document.body.classList.toggle("on-recs", tab.dataset.tab === "recs");
+    });
+  }
+  initRecommendations();
 });
