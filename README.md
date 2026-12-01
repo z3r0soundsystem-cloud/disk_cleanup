@@ -13,6 +13,28 @@ npm install
 npm run tauri dev
 ```
 
+## Install
+
+Download the installer for your OS from the [Releases](../../releases) page:
+
+| OS | File |
+| --- | --- |
+| Windows | `.msi` or `-setup.exe` |
+| macOS (Intel + Apple Silicon) | `.dmg` |
+| Linux | `.deb`, `.rpm` or `.AppImage` |
+
+The builds are not code-signed. On first launch:
+- **Windows:** SmartScreen may say "Windows protected your PC". Click *More info*, then *Run anyway*.
+- **macOS:** right-click the app, choose *Open*, then *Open* again (or run `xattr -dr com.apple.quarantine "/Applications/Disk Cleanup.app"`).
+
+## Make a release
+
+1. Bump `version` in `src-tauri/tauri.conf.json` and `package.json`.
+2. Push a tag: `git tag v0.1.0 && git push origin v0.1.0`.
+3. The **Release** workflow builds all installers and attaches them to a draft release. Review it on GitHub and press *Publish*.
+
+You can also run the workflow by hand from the Actions tab.
+
 ## Roadmap
 
 1. Project setup and CI on all three OSes
