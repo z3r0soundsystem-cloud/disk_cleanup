@@ -1,3 +1,4 @@
+mod cleaner;
 mod scanner;
 
 use scanner::{ScanOptions, ScanResult};
@@ -18,12 +19,21 @@ async fn scan_folder(path: String, top_n: Option<usize>, min_duplicate_size: Opt
         .map_err(|e| e.to_string())
 }
 
+/// Move files to the OS Trash / Recycle Bin. Never deletes permanently.
+#[tauri::command]
+async fn move_to_trash(paths: Vec<String>) -> Result<cleaner::TrashReport, String> {
+    let paths: Vec<PathBuf> = paths.into_iter().map(PathBuf::from).collect();
+    tauri::async_runtime::spawn_blocking(move || cleaner::move_to_trash(&paths))
+        .await
+        .map_err(|e| e.to_string())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![scan_folder])
+        .invoke_handler(tauri::generate_handler![scan_folder, move_to_trash])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }

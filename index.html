@@ -18,14 +18,22 @@
       <p id="status" class="muted"></p>
       <section id="results" hidden>
         <div id="summary" class="summary"></div>
-        <h2>Duplicate files</h2>
+        <div class="heading">
+          <h2>Duplicate files</h2>
+          <button type="button" class="small" id="select-newest">Select all extra copies (keep newest)</button>
+        </div>
         <div id="dupes"></div>
         <h2>Largest files</h2>
         <table>
-          <thead><tr><th class="num">Size</th><th>Modified</th><th>Path</th></tr></thead>
+          <thead><tr><th class="check"></th><th class="num">Size</th><th>Modified</th><th>Path</th></tr></thead>
           <tbody id="largest"></tbody>
         </table>
       </section>
     </main>
+    <footer id="footer" hidden>
+      <span id="selection"></span>
+      <button type="button" id="clear">Clear</button>
+      <button type="button" id="trash" class="danger">Move to Trash</button>
+    </footer>
   </body>
 </html>

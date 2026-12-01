@@ -27,3 +27,20 @@ td, th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: lef
 .path { word-break: break-all; }
 details { margin: 4px 0; }
 summary { cursor: pointer; }
+main { padding-bottom: 72px; }
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.small { padding: 2px 8px; font-size: 12px; }
+.actions { display: flex; gap: 6px; margin: 6px 0; }
+.check { width: 24px; }
+.date { white-space: nowrap; width: 90px; }
+tr.selected td { background: rgba(37, 99, 235, 0.1); }
+.warn { color: #c2410c; font-weight: 600; }
+footer {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 24px; background: inherit; border-top: 1px solid var(--line);
+  background: #fff;
+}
+@media (prefers-color-scheme: dark) { footer { background: #252525; } }
+footer #selection { flex: 1; font-weight: 600; }
+.danger { background: #dc2626; color: white; border-color: #dc2626; }
