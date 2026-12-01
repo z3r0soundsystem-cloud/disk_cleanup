@@ -21,7 +21,7 @@ Download the installer for your OS from the [Releases](../../releases) page:
 | --- | --- |
 | Windows | `.msi` or `-setup.exe` |
 | macOS (Intel + Apple Silicon) | `.dmg` |
-| Linux | `.deb`, `.rpm` or `.AppImage` |
+| Linux | `.deb` or `.rpm` |
 
 The builds are not code-signed. On first launch:
 - **Windows:** SmartScreen may say "Windows protected your PC". Click *More info*, then *Run anyway*.

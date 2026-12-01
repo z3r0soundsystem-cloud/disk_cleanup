@@ -22,7 +22,9 @@ jobs:
           - platform: macos-latest
             args: "--target universal-apple-darwin"
           - platform: ubuntu-22.04
-            args: ""
+            # AppImage is skipped: its bundler step downloads a GStreamer plugin whose
+            # upstream hash no longer matches (fails since 2026-12-01). deb/rpm are unaffected.
+            args: "--bundles deb,rpm"
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -50,7 +52,7 @@ jobs:
           tagName: ${{ github.ref_type == 'tag' && github.ref_name || 'v__VERSION__' }}
           releaseName: "Disk Cleanup v__VERSION__"
           releaseBody: |
-            Installers for Windows (.msi / .exe), macOS (.dmg, universal) and Linux (.deb / .rpm / .AppImage).
+            Installers for Windows (.msi / .exe), macOS (.dmg, universal) and Linux (.deb / .rpm).
             The builds are not code-signed, so Windows SmartScreen and macOS Gatekeeper will warn on first launch.
           releaseDraft: true
           prerelease: false
