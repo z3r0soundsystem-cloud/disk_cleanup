@@ -1,9 +1,21 @@
-import { invoke } from "@tauri-apps/api/core";
+import { Channel, invoke } from "@tauri-apps/api/core";
 import { ask, open } from "@tauri-apps/plugin-dialog";
 import {
   extrasInGroup, fullySelectedGroups, selectedBytes, withoutPaths,
   type DuplicateGroup, type FileEntry, type ScanResult,
 } from "./selection";
+
+interface ScanProgress {
+  phase: "walking" | "quick-hash" | "full-hash" | "done";
+  current: string; files_found: number; bytes_found: number; done: number; total: number;
+}
+
+const PHASE_LABELS: Record<ScanProgress["phase"], string> = {
+  "walking": "Step 1 of 3 · Listing files",
+  "quick-hash": "Step 2 of 3 · Checking for possible duplicates",
+  "full-hash": "Step 3 of 3 · Confirming duplicates",
+  "done": "Finishing up",
+};
 
 interface TrashReport { moved: string[]; bytes_freed: number; failed: { path: string; error: string }[] }
 
@@ -112,6 +124,28 @@ function render() {
   $("#footer").hidden = false;
 }
 
+function showProgress(p: ScanProgress) {
+  const box = $("#progress");
+  if (p.phase === "done") { box.hidden = true; return; }
+  box.hidden = false;
+  const bar = $<HTMLProgressElement>("#progress-bar");
+  let detail: string;
+  if (p.phase === "walking" || p.total === 0) {
+    bar.removeAttribute("value"); // indeterminate
+    detail = `${p.files_found.toLocaleString()} files, ${formatBytes(p.bytes_found)} found`;
+  } else {
+    bar.max = p.total;
+    bar.value = p.done;
+    const pct = Math.floor((p.done / p.total) * 100);
+    detail = `${p.done.toLocaleString()} of ${p.total.toLocaleString()} files (${pct}%)`;
+  }
+  $("#progress-phase").textContent = `${PHASE_LABELS[p.phase]} · ${detail}`;
+  const current = $("#progress-current");
+  // Wrap in LTR marks so the left-truncation (direction: rtl) keeps slashes in place.
+  current.textContent = p.current ? `\u200E${p.current}\u200E` : "";
+  current.title = p.current;
+}
+
 async function scan() {
   const path = $<HTMLInputElement>("#path").value.trim();
   if (!path) return;
@@ -120,13 +154,16 @@ async function scan() {
   $("#status").textContent = "Scanning…";
   const started = performance.now();
   try {
-    result = await invoke<ScanResult>("scan_folder", { path });
+    const onProgress = new Channel<ScanProgress>();
+    onProgress.onmessage = showProgress;
+    result = await invoke<ScanResult>("scan_folder", { path, onProgress });
     selected.clear();
     render();
     $("#status").textContent = `Done in ${((performance.now() - started) / 1000).toFixed(1)} s.`;
   } catch (e) {
     $("#status").textContent = `Scan failed: ${e}`;
   } finally {
+    $("#progress").hidden = true;
     scanBtn.disabled = false;
   }
 }
