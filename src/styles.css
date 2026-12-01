@@ -54,3 +54,30 @@ footer #selection { flex: 1; font-weight: 600; }
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   direction: rtl; text-align: left; /* truncate from the left so the file name stays visible */
 }
+
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.tab { border: none; border-bottom: 2px solid transparent; border-radius: 0; background: none; padding: 6px 12px; cursor: pointer; }
+.tab[aria-selected="true"] { border-bottom-color: var(--accent); font-weight: 600; }
+body.on-recs #footer { display: none !important; }
+.primary { background: var(--accent); color: white; border-color: var(--accent); }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+#recs-progress { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: rtl; text-align: left; }
+.tier h2 { display: flex; align-items: center; gap: 8px; margin-bottom: 2px; }
+.tier-blurb { margin: 0 0 8px; }
+.badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: white; }
+.badge-safe { background: #15803d; }
+.badge-likely-safe { background: #b45309; }
+.badge-review-first { background: #b91c1c; }
+.rec { display: flex; gap: 10px; align-items: flex-start; padding: 8px; border: 1px solid var(--line); border-radius: 8px; margin-bottom: 6px; cursor: pointer; }
+.rec.selected { background: rgba(37, 99, 235, 0.08); border-color: var(--accent); }
+.rec input { margin-top: 3px; }
+.rec-body { flex: 1; min-width: 0; }
+.rec-head { display: flex; align-items: baseline; gap: 8px; }
+.rec-title { font-weight: 600; }
+.rec-size { margin-left: auto; font-weight: 600; white-space: nowrap; }
+.pill { font-size: 11px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); white-space: nowrap; }
+.rec-path { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rec-reason { margin-top: 2px; }
+.recs-actions { position: sticky; bottom: 0; display: flex; align-items: center; gap: 8px; padding: 10px 0; background: inherit; border-top: 1px solid var(--line); background: #f6f6f6; }
+@media (prefers-color-scheme: dark) { .recs-actions { background: #1e1e1e; } }
+.recs-actions span { flex: 1; font-weight: 600; }

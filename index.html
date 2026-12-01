@@ -10,6 +10,11 @@
   <body>
     <main>
       <h1>Disk Cleanup</h1>
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab" role="tab" data-tab="files" aria-selected="true">Large &amp; duplicate files</button>
+        <button type="button" class="tab" role="tab" data-tab="recs" aria-selected="false">Recommended cleanups</button>
+      </nav>
+      <section id="tab-files">
       <form id="scan-form" class="bar">
         <input id="path" placeholder="Folder or drive to scan" />
         <button type="button" id="browse">Browse…</button>
@@ -33,6 +38,25 @@
           <thead><tr><th class="check"></th><th class="num">Size</th><th>Modified</th><th>Path</th></tr></thead>
           <tbody id="largest"></tbody>
         </table>
+      </section>
+      </section>
+      <section id="tab-recs" hidden>
+        <p class="muted">
+          Looks for caches, logs, temporary files, developer build folders and old installers that are usually
+          safe to remove. Items are sorted from safest to riskiest, each with the reason it's suggested.
+          Everything goes to the Trash, so space is freed once you empty it.
+        </p>
+        <div class="bar">
+          <button type="button" id="recs-find" class="primary">Find recommended cleanups</button>
+          <button type="button" id="recs-select-safe" class="small" hidden>Select all “Safe” items</button>
+        </div>
+        <p id="recs-status" class="muted"></p>
+        <div id="recs-progress" class="muted mono" hidden></div>
+        <div id="recs-list"></div>
+        <div id="recs-actions" class="recs-actions" hidden>
+          <span id="recs-selection"></span>
+          <button type="button" id="recs-trash" class="danger">Move selected to Trash</button>
+        </div>
       </section>
     </main>
     <footer id="footer" hidden>

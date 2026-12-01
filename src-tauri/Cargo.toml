@@ -27,6 +27,7 @@ blake3 = "1.8.9"
 rayon = "1.12.0"
 tauri-plugin-dialog = "2"
 trash = "5.4.0"
+dirs = "7.0.0"
 
 
 # Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
