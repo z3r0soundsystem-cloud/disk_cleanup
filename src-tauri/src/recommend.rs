@@ -406,7 +406,7 @@ mod tests {
         let recs = recommend(&cx(h, Os::Linux), &mut |_, _| {});
         let got: Vec<(String, Safety)> = recs
             .iter()
-            .map(|r| (r.path.strip_prefix(h).unwrap().display().to_string(), r.safety))
+            .map(|r| (r.path.strip_prefix(h).unwrap().display().to_string().replace('\\', "/"), r.safety))
             .collect();
         assert_eq!(
             got,
