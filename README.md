@@ -25,7 +25,9 @@ Download the installer for your OS from the [Releases](../../releases) page:
 
 The builds are not code-signed. On first launch:
 - **Windows:** SmartScreen may say "Windows protected your PC". Click *More info*, then *Run anyway*.
-- **macOS:** right-click the app, choose *Open*, then *Open* again (or run `xattr -dr com.apple.quarantine "/Applications/Disk Cleanup.app"`).
+- **macOS:** the app is ad-hoc signed (no Apple Developer ID). Right-click the app, choose *Open*, then *Open* again (or run `xattr -dr com.apple.quarantine "/Applications/Disk Cleanup.app"`).
+
+To scan your whole Mac, grant **Full Disk Access** in System Settings → Privacy & Security. After installing a new version, remove Disk Cleanup from that list and add it again.
 
 ## Make a release
 

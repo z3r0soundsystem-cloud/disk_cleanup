@@ -1,19 +1,31 @@
 mod cleaner;
 mod scanner;
 
-use scanner::{ScanOptions, ScanResult};
+use scanner::{ScanOptions, ScanProgress, ScanResult};
+use tauri::ipc::Channel;
 use std::path::PathBuf;
 
 /// Scan a folder for its largest files and duplicate files.
 /// Runs on a blocking thread so the window stays responsive.
 #[tauri::command]
-async fn scan_folder(path: String, top_n: Option<usize>, min_duplicate_size: Option<u64>) -> Result<ScanResult, String> {
+async fn scan_folder(
+    path: String,
+    top_n: Option<usize>,
+    min_duplicate_size: Option<u64>,
+    on_progress: Channel<ScanProgress>,
+) -> Result<ScanResult, String> {
     let defaults = ScanOptions::default();
     let opts = ScanOptions {
         top_n: top_n.unwrap_or(defaults.top_n),
         min_duplicate_size: min_duplicate_size.unwrap_or(defaults.min_duplicate_size),
     };
-    tauri::async_runtime::spawn_blocking(move || scanner::scan(&PathBuf::from(path), &opts))
+    tauri::async_runtime::spawn_blocking(move || {
+        let send = |p: ScanProgress| {
+            // A closed window just means nobody is listening; keep scanning.
+            let _ = on_progress.send(p);
+        };
+        scanner::scan_with_progress(&PathBuf::from(path), &opts, &send)
+    })
         .await
         .map_err(|e| e.to_string())?
         .map_err(|e| e.to_string())
